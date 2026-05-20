@@ -1,0 +1,14 @@
+services:
+  lanproxy-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lanproxy-server
+    restart: unless-stopped
+    ports:
+      - "4900:4900"
+      - "4993:4993"
+      - "8090:8090"
+    volumes:
+      - ./docker-data/logs:/app/logs
+      - ./docker-data/state:/root/.lanproxy
